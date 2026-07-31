@@ -1,68 +1,68 @@
 {
-  "version": "2.0.0",
+  "version": "3.0.0",
   "package": "leafwax",
   "manuscript": "Bradley (2026), Communications Earth and Environment",
   "n_models": 14,
   "draws_per_model": 1000,
   "n_obs_calibration": 1128,
-  "posterior_lineage": "frozen c2_run_20260626",
-  "generated": "2026-07-09",
+  "posterior_lineage": "chordal c2_run_20260728_chordal",
+  "generated": "2026-07-30",
   "files": {
     "baseline_env_posterior.rds": {
-      "sha256": "7365d1ef37eb8b4365a6d0521a9e642ce043c36ef4a888e57fd71ce36533f739",
-      "size_bytes": 94600
+      "sha256": "41bd9589226b8d3fc5d6155764d43405be6bb62d9ce3bc36a1f84e994fd296ef",
+      "size_bytes": 180567
     },
     "baseline_env_sp_posterior.rds": {
-      "sha256": "90d37818fc59e596189bd09ee7bb308b7f13e01b88ce7e003d1ffe3a26a3bbb0",
-      "size_bytes": 1130832
+      "sha256": "0a85053050def49fce068973b6a02339aa77699ea7502945129fa6e7b250ca34",
+      "size_bytes": 1897891
     },
     "baseline_posterior.rds": {
-      "sha256": "6a22aa31f27ed3d84aae65332d4e489c060b562497e727712a9c9358e57f434b",
-      "size_bytes": 88280
+      "sha256": "c2f37b55886ddcc2c71d04b8ba7910b506346b9d8a7707881d05f44b72e4b96c",
+      "size_bytes": 93435
     },
     "baseline_sp_posterior.rds": {
-      "sha256": "b95aee7d4d68bc4a0caf65c23b756134c8a73c8df3f77431cebda1caecbd9d6a",
-      "size_bytes": 1127816
+      "sha256": "8b7a5ab3ffc97193f30bedb8f01b28c36bef6e69383b5b4031a96d820d1a5698",
+      "size_bytes": 1811457
     },
     "baseline_veg_posterior.rds": {
-      "sha256": "cf4f52a4b6809b4cfd71caec1f9939412f621fda3075e128924d515f98b47eaf",
-      "size_bytes": 129960
+      "sha256": "072c9b54d8905c1f9df0e2c97539cb187f4567cda4e5da0c331f137423737fc9",
+      "size_bytes": 147216
     },
     "baseline_veg_sp_posterior.rds": {
-      "sha256": "eba2a24dbdfe8267c205ed45ec3d281960c791021fd02fb5209addb6a5202b66",
-      "size_bytes": 1157828
+      "sha256": "6316a3b04c5ee2738f3ebda9f360b8429563d79b8f83ec0ca05127f6ec0f37bc",
+      "size_bytes": 1866917
     },
     "c4_only_sp_posterior.rds": {
-      "sha256": "cf268e61a69331dccd382a279110fe6b3c7d943ca5e1034f3eca833e84a45b1f",
-      "size_bytes": 1132256
+      "sha256": "22a337df0d14ab602de808316e53f1b36397f2378073f228f0411fc4a39900c3",
+      "size_bytes": 1819275
     },
     "elevation_c4_interact_sp_posterior.rds": {
-      "sha256": "d891cc642e36656dfa4ac7a4adb091af0907cdf27ce59a2e33e707d054ecd32b",
-      "size_bytes": 1134808
+      "sha256": "7a1d76c6a160f2c18f70595e2688f30a6b832cda104ee266d02554507cbb60b5",
+      "size_bytes": 1905136
     },
     "elevation_c4_sp_posterior.rds": {
-      "sha256": "b6a54f93309fff0d94df45410f7c7e40896a7bfccd2d72a564e8841f9dbd6146",
-      "size_bytes": 1129992
+      "sha256": "fcee03c8b84c18ef4c1224a3b671ae6f8533521157bf171cda456cf39f938deb",
+      "size_bytes": 1897636
     },
     "elevation_only_sp_posterior.rds": {
-      "sha256": "88a2cbced7e839ae22c660e0ac62b6db6b1b7c284f9ce4afc66571b268eafa92",
-      "size_bytes": 1128444
+      "sha256": "e10c993fa64bc2323a25a64b582354bbe5c37e0045c464dc61795979524d3260",
+      "size_bytes": 1889230
     },
     "full_interact_posterior.rds": {
-      "sha256": "410dd0f5d92858d7e7cc2747050ce1e35a0f60ca2086d1350e1087ea9742bab8",
-      "size_bytes": 135304
+      "sha256": "9e0e7ff96b1c41e243cccbb68fc3a727c581296fe846a801a86a0cf6eee975ff",
+      "size_bytes": 233655
     },
     "full_interact_sp_posterior.rds": {
-      "sha256": "1ab8786cb724761622abf038c908d2d4143bfab995f5eb2de3d08061158b3e09",
-      "size_bytes": 1159548
+      "sha256": "aa165f105ffd0025f1b5c4cf821a593d522d0e49957155e44ae3ab070c7e4bbd",
+      "size_bytes": 1953041
     },
     "full_posterior.rds": {
-      "sha256": "e6661be70e23bff1ee6ba192b4a52921c238ea020b36c1206cf93ac5cdcadf7f",
-      "size_bytes": 114640
+      "sha256": "8664455ff50f046ef26bbf3fbdc4629e8f5347f76da87b77c52e16d7c0274a96",
+      "size_bytes": 208590
     },
     "full_sp_posterior.rds": {
-      "sha256": "fa260e8f0a305d47a13fc76f2115ec0d8d397289ac7c819af967ef1f331abdd3",
-      "size_bytes": 1144764
+      "sha256": "2d62b5b835030aa613055f1d6e7c8738ec8a5212454069493454b96d7e7bc6d9",
+      "size_bytes": 1924925
     }
   }
 }
