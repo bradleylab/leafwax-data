@@ -1,24 +1,24 @@
 cff-version: 1.2.0
-message: "If you use these posterior draws, please cite this dataset."
+message: "Development metadata for the chordal posterior deposit supporting the CEE submission; an archived release is pending final manuscript review."
 type: dataset
-title: "leafwax model posteriors (frozen run c2_run_20260626)"
+title: "leafwax model posteriors (authoritative chordal run c2_run_20260728_chordal)"
 authors:
   - family-names: Bradley
-    given-names: Alex
+    given-names: Alexander S.
     orcid: "https://orcid.org/0000-0002-4044-2802"
     affiliation: "Department of Earth, Environmental, and Planetary Sciences, Washington University in St. Louis"
     email: abradley@wustl.edu
 abstract: >-
   Posterior draws from 14 hierarchical Bayesian leaf-wax-to-precipitation
-  calibration models, fit in Stan on the frozen calibration run
-  c2_run_20260626 (n = 1128 observations; Bradley 2026, Communications
-  Earth and Environment). Each file is a posterior::draws_df with 1000
+  calibration models, fit in Stan on the authoritative chordal calibration run
+  c2_run_20260728_chordal (n = 1128 observations; Bradley 2026,
+  Communications Earth & Environment). Each file is a posterior::draws_df with 1000
   stratified draws across 8 MCMC chains. Spatial models include 125
   per-knot latent z values on a Fibonacci sphere lattice. Used by the
   leafwax R package as the full-resolution backing data; the package
-  ships a 100-draw fixture and downloads the full posteriors from this
-  archive on first use. Supersedes the v1.x deposit (v10 / n = 1129
-  lineage).
+  ships a 100-draw fixture, and the full posteriors are available from this
+  companion data repository. Supersedes the frozen great-circle v2.0.0
+  deposit and the v1.x deposit (v10 / n = 1129 lineage).
 keywords:
   - leaf wax
   - hydrogen isotopes
@@ -29,21 +29,15 @@ keywords:
   - posterior draws
   - hierarchical model
 license: CC-BY-4.0
-version: "2.0.0"
-date-released: "2026-07-09"
+version: "3.0.0"
 repository-code: "https://github.com/bradleylab/leafwax-data"
-url: "https://doi.org/10.5281/zenodo.20085465"
-identifiers:
-  - type: doi
-    value: "10.5281/zenodo.20085465"
-    description: Concept DOI (always resolves to latest version)
 references:
   - type: unpublished
     title: >-
-      Spatial modeling improves the calibration of leaf wax hydrogen
-      isotopes to precipitation
+      Geography limits the transferability of global leaf-wax isotope
+      calibrations
     authors:
       - family-names: Bradley
-        given-names: Alex
+        given-names: Alexander S.
         orcid: "https://orcid.org/0000-0002-4044-2802"
     year: 2026
