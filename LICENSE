@@ -25,7 +25,5 @@ license terms.
 For the full legal code, see:
 https://creativecommons.org/licenses/by/4.0/legalcode
 
-Suggested citation when reusing this dataset:
-
-  Bradley, A. (2026). leafwax v10 model posteriors. Zenodo.
-  https://doi.org/10.5281/zenodo.20085465
+Citation metadata are provided in CITATION.cff. Cite the archived release
+corresponding to the files used in an analysis.

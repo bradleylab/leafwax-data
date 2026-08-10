@@ -1,12 +1,10 @@
 # leafwax-data
 
 Posterior draws backing the [`leafwax`](https://github.com/bradleylab/leafwax)
-R package and the CEE submission. This repository holds the full chordal-run
-data (about 10 MB across 14 models) that are excluded from the package tarball.
-Automatic package download wiring remains disabled until the validated release.
-
-A matching versioned archive and DOI will be created after final manuscript
-review. Earlier Zenodo versions contain pre-chordal model output.
+R package and Bradley (2026), "Geographic structure limits the generality of
+leaf-wax isotope--precipitation relationships." This repository holds the full
+chordal-run data (about 10 MB across 14 models) that are excluded from the
+package tarball.
 
 ## Contents
 
@@ -45,38 +43,27 @@ integrity after download.
 
 ## Use
 
-The intended consumer is the leafwax R package. Until release wiring is
-enabled, use a repository checkout or download a file directly:
+The intended consumer is the leafwax R package. Complete posteriors can also be
+loaded from a repository checkout or downloaded directly:
 
 ```r
 url <- "https://raw.githubusercontent.com/bradleylab/leafwax-data/main/baseline_sp_posterior.rds"
 draws <- readRDS(url(url))
 ```
 
-## Versioning
+## Data version
 
-Each release is a refit or revision of the calibration models; older
-versions remain accessible at their version DOIs and at their git
-tags. The model schema may change between major versions; check
-`manifest.json`'s `version` field.
-
-| Tag | Models | Draws/model | Stan version | Notes |
-|---|---|---|---|---|
-| `v1.0.0` | 14 | 1000 | 2.34 | Initial deposit; metadata placeholder DOIs (do not cite). |
-| `v1.0.1` | 14 | 1000 | 2.34 | Same posteriors as v1.0.0; metadata corrected (real DOI, CFF-spec compliance, fixed URL example). v10 / n=1129 lineage. |
-| `v2.0.0` | 14 | 1000 | 2.34 | Re-fit on frozen run `c2_run_20260626`, n=1128 (Africa 142); supersedes v1.x v10/GCA lineage. Manuscript: *Communications Earth and Environment*. Version DOI: 10.5281/zenodo.21286445. |
-| Unreleased `v3.0.0` metadata (default branch) | 14 | 1000 | 2.36 | Authoritative chordal refit `c2_run_20260728_chordal`, n=1128; supports the CEE submission. No archive DOI yet. |
+The default branch contains posterior draws from calibration run
+`c2_run_20260728_chordal`, fit with Stan 2.36 to 1,128 calibration
+observations. `manifest.json` records the model schema, checksums, and file
+sizes. Archived releases are immutable; cite the release corresponding to the
+files used in an analysis.
 
 ## Citation
 
-Until the matching archived release is created, cite the repository and
-related manuscript:
-
-> Bradley, A. S. (2026). *leafwax model posteriors: authoritative chordal run*.
-> https://github.com/bradleylab/leafwax-data
-
-The leafwax R package itself is cited separately. See its DESCRIPTION
-file for the package citation.
+Citation metadata for the posterior data and associated manuscript are provided
+in [`CITATION.cff`](CITATION.cff). Use the archived release identifier for the
+version used in an analysis. The leafwax R package is cited separately.
 
 ## License
 

@@ -9,21 +9,13 @@
 # coefficients). Per-observation arrays (alpha_spatial[i], mu[i], d2H_rep[i],
 # log_lik[i], ...) are intentionally excluded to keep the deposit small.
 #
-# The v2.0.0 deposit (frozen great-circle run c2_run_20260626) was built by an
-# ad-hoc, uncommitted script. This is the committed replacement: it inherits the
-# v2.0.0 per-model column set (so the leafwax package loads the new files
-# unchanged) and sources VALUES from a new run, with two deliberate chordal
-# extensions the package expects (see load_posteriors.R / model_compatibility.R):
+# The existing deposit files provide the per-model parameter schema. Two
+# additional requirements are enforced for the chordal posterior data:
 #   1. Each spatial (_sp) posterior is stamped attr(x, "spatial_metric") =
-#      "chordal" (non-spatial models have no GP and are left unstamped). A
-#      spatial posterior with no stamp is assumed "standardized" (legacy
-#      great-circle), so an unstamped chordal deposit predicts with the wrong
-#      metric.
+#      "chordal" (non-spatial models have no GP and are left unstamped).
 #   2. RETAIN_ELEVATION_COEFS carries the beta_elev_bspline coefficients that the
-#      legacy fit-save step dropped. The package's column-derived has_elevation
-#      flips TRUE only for a deposit that carries them ("the chordal refit
-#      retains them"); the released slope-based inversion does not consume them,
-#      but the deposit is meant to be complete.
+#      fitted models include. The current reconstruction interface does not
+#      consume them, but the posterior deposit retains fitted parameters.
 #
 # Run from the leafwax-data repo root, against the chordal run:
 #   LEAFWAX_RUN_DIR=../leafwax_working/results/c2_run_20260728_chordal/model_output \
@@ -43,17 +35,14 @@ suppressPackageStartupMessages({
 
 TARGET_DRAWS <- 1000L
 EXPECTED_MODELS <- 14L
-DEPOSIT_VERSION <- "3.0.0"  # major bump: chordal metric changes every value vs
-                            # v2.0.0. Confirm against the Zenodo release at publish.
+DEPOSIT_VERSION <- "3.0.0"
 N_OBS_CALIBRATION <- 1128L
 MANUSCRIPT <- "Bradley (2026), Communications Earth and Environment"
 # The spatial metric of this deposit. Justified by the RUN_MANIFEST_chordal.rds
 # gate below (its presence is what makes the run chordal); the run's own attr is
 # cross-checked against it when present.
 CHORDAL_METRIC <- "chordal"
-# Carry the elevation-spline coefficients the legacy fit-save step dropped. The
-# nine elevation-fitting models gain beta_elev_bspline[1:13]; the other five are
-# unchanged. See the header note (chordal extension 2).
+# Carry the elevation-spline coefficients for the nine models that fit them.
 RETAIN_ELEVATION_COEFS <- TRUE
 
 run_dir  <- Sys.getenv("LEAFWAX_RUN_DIR", unset = "")
@@ -62,8 +51,7 @@ if (!nzchar(run_dir)) {
   stop("Set LEAFWAX_RUN_DIR to the run's model_output dir, e.g. ",
        "../leafwax_working/results/c2_run_20260728_chordal/model_output")
 }
-# Guard against silently building from the frozen great-circle run: require the
-# chordal run manifest at the run root (one level above model_output).
+# Require the chordal run manifest at the run root (one level above model_output).
 run_root <- dirname(normalizePath(run_dir, mustWork = TRUE))
 if (!file.exists(file.path(run_root, "RUN_MANIFEST_chordal.rds"))) {
   stop("LEAFWAX_RUN_DIR is not a chordal run (no RUN_MANIFEST_chordal.rds at ",
@@ -90,9 +78,8 @@ templates <- lapply(models, function(m) {
 })
 names(templates) <- models
 
-# Parameters to keep for a model: the v2.0.0 column set, plus (when retaining
-# elevation) any beta_elev_bspline coefficients the run carries but the legacy
-# template dropped.
+# Parameters to keep for a model: the existing deposit schema plus any fitted
+# beta_elev_bspline coefficients when elevation retention is enabled.
 keep_for <- function(model, run_vars) {
   keep <- templates[[model]]
   if (RETAIN_ELEVATION_COEFS) {
@@ -139,9 +126,8 @@ build_one <- function(model) {
   }
   df <- as_draws_df(thinned)  # subset/thin/as_draws_df drop attributes; re-stamp
   # Spatial (_sp) models are stamped CHORDAL_METRIC from the run-manifest gate
-  # (not from the run's own attr, which the committed fit path may not write);
-  # cross-check the run attr against it when present. Non-spatial models have no
-  # GP, so no metric to record (kept as v2.0.0, package defaults are unused).
+  # and cross-check the run attribute against it when present. Non-spatial
+  # models have no GP, so they have no spatial metric to record.
   if (grepl("_sp$", model)) {
     run_metric <- attr(pd, "spatial_metric")
     if (!is.null(run_metric) && !identical(run_metric, CHORDAL_METRIC)) {
@@ -158,8 +144,8 @@ file_entry <- function(path) {
        size_bytes = as.integer(file.info(path)$size))
 }
 
-# Build every model in memory first, so a mid-run failure never leaves a mixed
-# great-circle / chordal deposit on disk. Only then overwrite the files.
+# Build every model in memory first, so a mid-run failure cannot leave a partial
+# deposit on disk. Only then overwrite the files.
 built <- lapply(models, build_one)
 names(built) <- models
 
