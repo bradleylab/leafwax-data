@@ -5,8 +5,8 @@
   "n_models": 14,
   "draws_per_model": 1000,
   "n_obs_calibration": 1128,
-  "posterior_lineage": "chordal c2_run_20260728_chordal",
-  "generated": "2026-07-30",
+  "posterior_lineage": "2026-07-28 chordal-distance calibration fit",
+  "generated": "2026-08-10",
   "files": {
     "baseline_env_posterior.rds": {
       "sha256": "41bd9589226b8d3fc5d6155764d43405be6bb62d9ce3bc36a1f84e994fd296ef",

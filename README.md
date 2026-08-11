@@ -3,7 +3,7 @@
 Posterior draws backing the [`leafwax`](https://github.com/bradleylab/leafwax)
 R package and Bradley (2026), "Geographic structure limits the generality of
 leaf-wax isotope--precipitation relationships." This repository holds the full
-chordal-run data (about 10 MB across 14 models) that are excluded from the
+chordal-distance posterior data (about 17 MiB across 14 models) that are excluded from the
 package tarball.
 
 ## Contents
@@ -11,8 +11,8 @@ package tarball.
 Fourteen `<model>_posterior.rds` files, one per hierarchical Bayesian
 calibration model from Bradley (2026), *Communications Earth &
 Environment*. Each file is a `posterior::draws_df` with 1000 stratified
-draws across 8 chains, columns named to match the authoritative chordal-run
-Stan model (calibration run `c2_run_20260728_chordal`, n = 1128 observations).
+draws across 8 chains, with columns named to match the 2026-07-28
+chordal-distance calibration fit (n = 1,128 observations).
 
 | Model | Spatial GP | Elevation | Vegetation | Interactions |
 |---|---|---|---|---|
@@ -41,23 +41,26 @@ Spatial models carry per-knot latent values
 manuscript reference; the leafwax package uses it to verify file
 integrity after download.
 
+Run `Rscript validate_deposit.R` from the repository root to verify every
+checksum, file size, draw count, model name, and spatial-metric attribute.
+
 ## Use
 
 The intended consumer is the leafwax R package. Complete posteriors can also be
 loaded from a repository checkout or downloaded directly:
 
 ```r
-url <- "https://raw.githubusercontent.com/bradleylab/leafwax-data/main/baseline_sp_posterior.rds"
+url <- "https://raw.githubusercontent.com/bradleylab/leafwax-data/v3.0.0/baseline_sp_posterior.rds"
 draws <- readRDS(url(url))
 ```
 
 ## Data version
 
-The default branch contains posterior draws from calibration run
-`c2_run_20260728_chordal`, fit with Stan 2.36 to 1,128 calibration
-observations. `manifest.json` records the model schema, checksums, and file
-sizes. Archived releases are immutable; cite the release corresponding to the
-files used in an analysis.
+The default branch contains posterior draws from the 2026-07-28 chordal-distance
+calibration fit, produced with Stan 2.36 from 1,128 calibration observations.
+`manifest.json` records the model schema, checksums, and file sizes. Archived
+releases are immutable; cite the release corresponding to the files used in an
+analysis.
 
 ## Citation
 

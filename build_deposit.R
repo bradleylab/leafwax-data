@@ -17,8 +17,8 @@
 #      fitted models include. The current reconstruction interface does not
 #      consume them, but the posterior deposit retains fitted parameters.
 #
-# Run from the leafwax-data repo root, against the chordal run:
-#   LEAFWAX_RUN_DIR=../leafwax_working/results/c2_run_20260728_chordal/model_output \
+# Run from the leafwax-data repo root, against the archived chordal fit:
+#   LEAFWAX_RUN_DIR=<path-to-chordal-fit>/model_output \
 #     Rscript build_deposit.R
 #
 # LEAFWAX_DATA_DIR overrides the output directory (default: current directory).
@@ -38,6 +38,7 @@ EXPECTED_MODELS <- 14L
 DEPOSIT_VERSION <- "3.0.0"
 N_OBS_CALIBRATION <- 1128L
 MANUSCRIPT <- "Bradley (2026), Communications Earth and Environment"
+POSTERIOR_LINEAGE <- "2026-07-28 chordal-distance calibration fit"
 # The spatial metric of this deposit. Justified by the RUN_MANIFEST_chordal.rds
 # gate below (its presence is what makes the run chordal); the run's own attr is
 # cross-checked against it when present.
@@ -49,7 +50,7 @@ run_dir  <- Sys.getenv("LEAFWAX_RUN_DIR", unset = "")
 data_dir <- Sys.getenv("LEAFWAX_DATA_DIR", unset = ".")
 if (!nzchar(run_dir)) {
   stop("Set LEAFWAX_RUN_DIR to the run's model_output dir, e.g. ",
-       "../leafwax_working/results/c2_run_20260728_chordal/model_output")
+       "<path-to-chordal-fit>/model_output")
 }
 # Require the chordal run manifest at the run root (one level above model_output).
 run_root <- dirname(normalizePath(run_dir, mustWork = TRUE))
@@ -57,8 +58,6 @@ if (!file.exists(file.path(run_root, "RUN_MANIFEST_chordal.rds"))) {
   stop("LEAFWAX_RUN_DIR is not a chordal run (no RUN_MANIFEST_chordal.rds at ",
        run_root, ").")
 }
-run_lineage <- basename(run_root)
-
 # Models are exactly the set already present in the deposit; use each existing
 # file's columns as the schema template so the rebuilt deposit is schema-identical.
 deposit_files <- list.files(data_dir, pattern = "_posterior\\.rds$")
@@ -168,12 +167,13 @@ manifest <- list(
   n_models = length(models),
   draws_per_model = TARGET_DRAWS,
   n_obs_calibration = N_OBS_CALIBRATION,
-  posterior_lineage = paste("chordal", run_lineage),
+  posterior_lineage = POSTERIOR_LINEAGE,
   generated = format(Sys.Date()),
   files = files_meta[order(names(files_meta))]
 )
 write_json(manifest, file.path(data_dir, "manifest.json"),
            auto_unbox = TRUE, pretty = TRUE)
 
-cat(sprintf("\nWrote %d posteriors + manifest.json (v%s, lineage 'chordal %s') to %s\n",
-            length(models), DEPOSIT_VERSION, run_lineage, normalizePath(data_dir)))
+cat(sprintf("\nWrote %d posteriors + manifest.json (v%s, lineage '%s') to %s\n",
+            length(models), DEPOSIT_VERSION, POSTERIOR_LINEAGE,
+            normalizePath(data_dir)))
