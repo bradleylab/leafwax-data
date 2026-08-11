@@ -1,7 +1,7 @@
 cff-version: 1.2.0
-message: "Development metadata for the chordal posterior deposit supporting the CEE submission; an archived release is pending final manuscript review."
+message: "If you use these posterior data, cite the archived release and the associated manuscript."
 type: dataset
-title: "leafwax model posteriors (authoritative chordal run c2_run_20260728_chordal)"
+title: "Posterior draws for spatial leaf-wax isotope calibrations"
 authors:
   - family-names: Bradley
     given-names: Alexander S.
@@ -10,15 +10,11 @@ authors:
     email: abradley@wustl.edu
 abstract: >-
   Posterior draws from 14 hierarchical Bayesian leaf-wax-to-precipitation
-  calibration models, fit in Stan on the authoritative chordal calibration run
-  c2_run_20260728_chordal (n = 1128 observations; Bradley 2026,
-  Communications Earth & Environment). Each file is a posterior::draws_df with 1000
-  stratified draws across 8 MCMC chains. Spatial models include 125
-  per-knot latent z values on a Fibonacci sphere lattice. Used by the
-  leafwax R package as the full-resolution backing data; the package
-  ships a 100-draw fixture, and the full posteriors are available from this
-  companion data repository. Supersedes the frozen great-circle v2.0.0
-  deposit and the v1.x deposit (v10 / n = 1129 lineage).
+  calibration models fit in Stan to 1,128 observations using chordal distance
+  for the spatial Gaussian processes. Each file contains 1,000 stratified draws
+  across eight MCMC chains. Spatial models include 125 per-knot latent values on
+  a Fibonacci-sphere lattice. These data provide the complete fitted-model
+  inputs used by the leafwax R package and the associated manuscript.
 keywords:
   - leaf wax
   - hydrogen isotopes
@@ -34,8 +30,8 @@ repository-code: "https://github.com/bradleylab/leafwax-data"
 references:
   - type: unpublished
     title: >-
-      Geography limits the transferability of global leaf-wax isotope
-      calibrations
+      Geographic structure limits the generality of leaf-wax
+      isotope–precipitation relationships
     authors:
       - family-names: Bradley
         given-names: Alexander S.
